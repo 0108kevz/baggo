@@ -130,7 +130,37 @@
 </section>
 
 </div>
-<div id="導覽">← → 換頁</div>
+<div id="導覽">← → 或左右滑 換頁</div>
+
+<script>
+// 手機換頁：左右滑動，或點畫面右半邊下一頁、左半邊上一頁
+(function () {
+  var 剛滑過 = 0;
+  function 換(方向) {
+    var e = new KeyboardEvent('keydown', { key: 方向, bubbles: true });
+    document.dispatchEvent(e);
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 方向, bubbles: true }));
+  }
+  var 起點 = null;
+  document.addEventListener('touchstart', function (e) {
+    起點 = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (起點 === null) return;
+    var 位移 = e.changedTouches[0].clientX - 起點;
+    起點 = null;
+    if (Math.abs(位移) > 50) {
+      剛滑過 = Date.now();
+      換(位移 < 0 ? 'ArrowRight' : 'ArrowLeft');
+    }
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    if (Date.now() - 剛滑過 < 500) return;
+    if (e.target.closest('button, a')) return;
+    換(e.clientX > window.innerWidth / 2 ? 'ArrowRight' : 'ArrowLeft');
+  });
+})();
+</script>
 
 <script>
 // ================= 動畫頁的劇本 =================
