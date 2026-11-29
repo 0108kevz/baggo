@@ -137,9 +137,7 @@
 (function () {
   var 剛滑過 = 0;
   function 換(方向) {
-    var e = new KeyboardEvent('keydown', { key: 方向, bubbles: true });
-    document.dispatchEvent(e);
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 方向, bubbles: true }));
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 方向, bubbles: true }));
   }
   var 起點 = null;
   document.addEventListener('touchstart', function (e) {
